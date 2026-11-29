@@ -70,9 +70,10 @@ local WARBAND_BAGS = BuildBagList({
     "AccountBankTab_6", "AccountBankTab_7", "AccountBankTab_8", "AccountBankTab_9",
 })
 
--- The Warband Bank is only on Retail and Forever. The Classic clients know
--- the bag names but have no such bank, so it's told by its gold API.
-ns.HAS_WARBAND = (C_Bank and C_Bank.FetchDepositedMoney and Enum.BankType and Enum.BankType.Account) and true or false
+-- Forever exposes the modern APIs for professions and currencies, including
+-- the bank API, even though only Retail offers a player-accessible Warband Bank.
+ns.HAS_ACCOUNT_BANK_API = (C_Bank and C_Bank.FetchDepositedMoney and Enum.BankType and Enum.BankType.Account) and true or false
+ns.HAS_WARBAND = ns.HAS_ACCOUNT_BANK_API and WOW_PROJECT_ID ~= nil and WOW_PROJECT_ID == WOW_PROJECT_MAINLINE
 
 -- Places a character's items can be, in the order they're shown.
 ns.PLACES = { "bags", "bank", "mail" }
@@ -365,7 +366,7 @@ end
 
 -- The Warband Bank's gold can be read without the bank open.
 function ns.ScanWarbandMoney()
-    if not (C_Bank and C_Bank.FetchDepositedMoney and Enum.BankType and Enum.BankType.Account) then return end
+    if not ns.HAS_WARBAND then return end
     local ok, money = pcall(C_Bank.FetchDepositedMoney, Enum.BankType.Account)
     if ok and type(money) == "number" then
         AltInventoryDB.warbandMoney = money
@@ -406,7 +407,7 @@ end
 -- there every currency is each character's own and all of them count.
 function ns.IsTransferable(info)
     if not info or info.isHeader then return false end
-    if not ns.HAS_WARBAND then return true end
+    if not ns.HAS_ACCOUNT_BANK_API then return true end
     return info.isAccountTransferable and not info.isAccountWide
 end
 
@@ -437,7 +438,7 @@ function ns.ScanCurrencies()
         -- read the same everywhere, so they're not kept per character.
         if info and info.isHeader then
             if (info.currencyListDepth or 0) == 0 then inPatch = ns.Characters.IsPatchHeader(info.name) end
-        elseif info and inPatch and ns.HAS_WARBAND and not info.isAccountWide then
+        elseif info and inPatch and ns.HAS_ACCOUNT_BANK_API and not info.isAccountWide then
             local id = CurrencyID(C, index, info)
             if id then
                 AltInventoryDB.currencyNames[id] = { n = info.name, i = info.iconFileID }
@@ -460,7 +461,7 @@ function ns.ScanCurrencies()
     end
     local data = GetCharData()
     data.currencies = found
-    if ns.HAS_WARBAND then data.patch = patch end
+    if ns.HAS_ACCOUNT_BANK_API then data.patch = patch end
 end
 
 -- 1234567 copper as "123g" with a gold icon, thousands separated.
@@ -468,6 +469,10 @@ function ns.GoldText(copper)
     local gold = math.floor((copper or 0) / 10000)
     local text = BreakUpLargeNumbers and BreakUpLargeNumbers(gold) or tostring(gold)
     return text .. "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t"
+end
+
+function ns.WarbandMoney()
+    if ns.HAS_WARBAND and AltInventoryDB then return AltInventoryDB.warbandMoney end
 end
 
 -- Characters with gold, most first, the total, and the Warband Bank's.
@@ -480,7 +485,7 @@ function ns.GoldList()
         end
     end
     table.sort(list, function(a, b) return a.money > b.money or (a.money == b.money and a.key < b.key) end)
-    local warband = AltInventoryDB and AltInventoryDB.warbandMoney
+    local warband = ns.WarbandMoney()
     return list, total + (warband or 0), warband
 end
 

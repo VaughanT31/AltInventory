@@ -27,7 +27,7 @@ local function OnTooltipSetItem(tooltip, tooltipData)
     end
     table.sort(lines, function(a, b) return a.key < b.key end)
 
-    local warbandCount = (AltInventoryDB.warband and AltInventoryDB.warband[itemID]) or 0
+    local warbandCount = (ns.HAS_WARBAND and AltInventoryDB.warband and AltInventoryDB.warband[itemID]) or 0
     total = total + warbandCount
 
     if total == 0 then return end
