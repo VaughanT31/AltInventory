@@ -167,12 +167,48 @@ local function Debug()
     end
 end
 
+-- /altinv count: who holds an item, straight in chat. Shift-click an item
+-- into the command, or type part of its name.
+local COUNT_RESULTS = 3
+
+local function CountInChat(text)
+    if text == "" then
+        Print("type /altinv count and an item name, or shift-click an item into it.")
+        return
+    end
+    local results, found = ns.Search.Find(text, { sort = "total" })
+    if found == 0 then
+        Print("none of your characters has " .. text .. ".")
+        return
+    end
+    for i, result in ipairs(results) do
+        if i > COUNT_RESULTS then break end
+        local name = result.name or "?"
+        if result.itemID then
+            local _, link = ((C_Item and C_Item.GetItemInfo) or GetItemInfo)(result.itemID)
+            name = link or name
+        end
+        Print(("%s: %d in all"):format(name, result.total))
+        for _, holder in ipairs(result.holders) do
+            print("    " .. holder.name .. "  " .. holder.text)
+        end
+        if (result.warband or 0) > 0 then
+            print("    |cff99ccffWarband Bank|r  " .. result.warband)
+        end
+    end
+    if found > COUNT_RESULTS then
+        Print(("%d more match. Type more of the name, or /altinv find %s to see them all."):format(found - COUNT_RESULTS, text))
+    end
+end
+
 SLASH_ALTINVENTORY1 = "/altinv"
 SlashCmdList.ALTINVENTORY = function(msg)
     local cmd, rest = (msg or ""):match("^%s*(%S*)%s*(.-)%s*$")
     cmd = cmd:lower()
     if cmd == "remove" then
         RemoveCharacter(rest)
+    elseif cmd == "count" then
+        CountInChat(rest)
     elseif cmd == "search" or cmd == "find" then
         ns.SearchWindow:Open(rest ~= "" and rest or nil)
     elseif cmd == "characters" or cmd == "chars" then
@@ -219,6 +255,7 @@ SlashCmdList.ALTINVENTORY = function(msg)
         Print("/altinv - rescan and list characters")
         Print("/altinv search - search all your characters")
         Print("/altinv find Name - search for an item")
+        Print("/altinv count Name - who holds an item, in chat (shift-click an item into it)")
         Print("/altinv remove Name - forget a character")
         Print("/altinv characters - gold, item level, bag space and last played for every character")
         Print("/altinv watch - your watch lists, plus consumables and trade goods")

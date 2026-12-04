@@ -7,6 +7,7 @@
 | `/altinv` | Rescan now, and list every character with their gold and when their bank and mailbox were last opened |
 | `/altinv search` | Open the window |
 | `/altinv find potion` | Open the window searching for "potion" |
+| `/altinv count potion` | Who holds it, straight in chat: each character's bags, bank and mail, the Warband Bank and the total, for the three best matches (Shift-click an item into it for that exact item) |
 | `/altinv characters` | Open the Characters tab |
 | `/altinv watch` | Open your watch lists |
 | `/altinv weekly` | Every character's vault, keys and raid lockouts this week |

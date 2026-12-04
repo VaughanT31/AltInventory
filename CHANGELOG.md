@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0
+
+- **Item counts in chat:** `/altinv count` and an item name (or Shift-click an item into it) lists who holds it straight in chat: every character's bags, bank and mail, and the Warband Bank, with the total. Shows the three best matches, so `/altinv count ore` works too.
+- **12.1.5 dropped:** patch 12.1.7 is live, so the addon no longer lists 12.1.5 as a supported version.
+
 ## 2.1.0
 
 - **New Weekly tab** (`/altinv weekly`): every character's week on one page. The Great Vault's raid, dungeon and world rows as three pips each (gold when unlocked), the Mythic+ keys done this week with the highest on show, and raid lockouts with bosses down and when they reset. Cards on top add up vault rewards waiting, keys this week, raid bosses down and the time to the weekly reset. Hover a character for every vault slot with its reward item level, every key and every lockout. After the reset, characters with vault rewards to collect are marked. On WoW Forever and the Classic versions the raid lockouts show.

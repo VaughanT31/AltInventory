@@ -70,6 +70,7 @@ Mail with items or gold that expires within 3 days gets a warning when you log i
 
 - `/altinv`, rescan now and list every tracked character with their gold and when their bank and mailbox were last opened.
 - `/altinv search`, open the window. `/altinv find potion` opens it searching for "potion".
+- `/altinv count potion`, who holds it, straight in chat: each character's bags, bank and mail, the Warband Bank and the total. Shift-click an item into it for that exact item.
 - `/altinv characters`, open the Characters tab.
 - `/altinv watch`, open your watch lists.
 - `/altinv weekly`, every character's vault, keys and raid lockouts this week.
