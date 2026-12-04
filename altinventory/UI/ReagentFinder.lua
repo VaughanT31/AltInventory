@@ -164,7 +164,7 @@ local function Hook()
 end
 
 function Finder:Init()
-    if not C_TradeSkillUI or not ns.HAS_WARBAND then return end
+    if not C_TradeSkillUI or not ns.HAS_ACCOUNT_BANK_API then return end
     if ProfessionsFrame then
         Hook()
     elseif EventUtil and EventUtil.ContinueOnAddOnLoaded then
