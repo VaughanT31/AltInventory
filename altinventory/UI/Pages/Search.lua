@@ -513,7 +513,7 @@ function Page:RefreshResults()
     end
     local total = 0
     for _, data in pairs(AltInventoryDB.chars) do total = total + (data.money or 0) end
-    total = total + (AltInventoryDB.warbandMoney or 0)
+    total = total + (ns.WarbandMoney() or 0)
     Window:SetStatus(left, total > 0 and ("Total gold " .. ns.GoldText(total)) or "")
 end
 

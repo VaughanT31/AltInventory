@@ -254,7 +254,7 @@ function Page:Refresh()
         local f, l = Ends(History.Series(which, range.count, range.step))
         rows[#rows + 1] = { which = which, now = now or l, class = class, change = f and l and (l - f) or nil }
     end
-    local total = AltInventoryDB.warbandMoney or 0
+    local total = ns.WarbandMoney() or 0
     local chars = {}
     for key, data in pairs(AltInventoryDB.chars) do
         if data.money then

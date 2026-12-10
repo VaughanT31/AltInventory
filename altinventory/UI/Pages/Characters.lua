@@ -275,7 +275,7 @@ function Page:Refresh()
     self.list:SetRows(rows)
 
     -- Summary cards.
-    local gold, seen, waiting, best, bestKey, ready = AltInventoryDB.warbandMoney or 0, 0, 0, nil, nil, 0
+    local gold, seen, waiting, best, bestKey, ready = ns.WarbandMoney() or 0, 0, 0, nil, nil, 0
     local now = time()
     for _, row in ipairs(rows) do
         local d = row.data

@@ -80,7 +80,7 @@ end
 
 function Characters.ScanMoxie()
     local data = Data()
-    if not data or not ns.HAS_WARBAND then return end
+    if not data or not ns.HAS_ACCOUNT_BANK_API then return end
     local found = {}
     for _, id in ipairs(Characters.MOXIE) do
         local info = ReadCurrency(id)
@@ -292,5 +292,5 @@ function Characters.Holders(itemID)
         end
     end
     table.sort(list, function(a, b) return a.count > b.count or (a.count == b.count and a.key < b.key) end)
-    return list, AltInventoryDB.warband[itemID] or 0
+    return list, (ns.HAS_WARBAND and AltInventoryDB.warband[itemID]) or 0
 end

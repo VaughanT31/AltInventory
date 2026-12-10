@@ -98,7 +98,7 @@ function Search.Find(text, filters)
             end
         end
     end
-    if not skipWarband then
+    if ns.HAS_WARBAND and not skipWarband then
         for itemID, count in pairs(AltInventoryDB.warband or {}) do
             if count > 0 and Matches(query, itemID, names[itemID]) then
                 local result = Result(itemID)

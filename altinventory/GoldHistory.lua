@@ -70,7 +70,7 @@ function Gold.Series(which, count, step)
         while sorted[at] and sorted[at] <= day do
             local e = days[sorted[at]]
             for key, copper in pairs(e.c or {}) do chars[key] = copper end
-            if e.w then warband = e.w end
+            if ns.HAS_WARBAND and e.w then warband = e.w end
             at = at + 1
         end
         local value
@@ -106,6 +106,7 @@ function ns.ScanMoney(...)
     if data then Gold.NoteCharacter(key, data.money) end
 end
 function ns.ScanWarbandMoney(...)
+    if not ns.HAS_WARBAND then return end
     scanWarband(...)
     if AltInventoryDB.warbandMoney and AltInventoryDB.warbandMoneyAt and time() - AltInventoryDB.warbandMoneyAt < 5 then
         Gold.NoteWarband(AltInventoryDB.warbandMoney)
