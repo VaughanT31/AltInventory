@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1
+
+- **Fixed on WoW Forever:** Forever has no Warband Bank for players, but Alt Inventory showed one with no gold in it in the minimap tooltip, the gold totals and the Gold tab. The Warband Bank now only shows on Retail. Anything already saved for it on Forever is kept, just left out. Thanks to lansman for the fix.
+
 ## 2.2.0
 
 - **Item counts in chat:** `/altinv count` and an item name (or Shift-click an item into it) lists who holds it straight in chat: every character's bags, bank and mail, and the Warband Bank, with the total. Shows the three best matches, so `/altinv count ore` works too.

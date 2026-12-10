@@ -21,7 +21,7 @@ Since the 1.60.1 update WoW Forever doesn't tell addons your realm's name. From 
 ### What's different on Classic
 
 - **Keyring:** counted on Classic Era and Burning Crusade.
-- **Warband Bank:** only on Retail and WoW Forever. Classic has no Warband Bank, so it doesn't show up in tooltips, the search filter or the bag viewer.
+- **Warband Bank:** only on Retail. WoW Forever and Classic have no Warband Bank for players, so it doesn't show up in tooltips, the search filter or the bag viewer.
 - **Lumber:** the built-in Lumber watch list is Retail only. Consumables, Trade goods and your own lists work everywhere.
 - **Currencies:** every currency counts per character, since Classic has nothing shared across the account.
 - **Play time:** on Classic Era, grouping by role isn't available because there are no specs.

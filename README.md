@@ -11,7 +11,7 @@ Built as a minimal alternative to TradeSkillMaster's inventory tooltip, without 
 
 ## Game versions
 
-One download runs on every version: Retail, WoW Forever, Mists of Pandaria Classic, Burning Crusade Anniversary and Classic Era (Hardcore and Season of Discovery too). Each version keeps its own saved data, as the game does. On WoW Forever characters are tracked by their full name, first name and surname, so two with the same first name stay apart. On Classic the keyring is counted (Classic Era and Burning Crusade), every currency counts per character, and the Warband Bank only shows where the game has one (Retail and WoW Forever).
+One download runs on every version: Retail, WoW Forever, Mists of Pandaria Classic, Burning Crusade Anniversary and Classic Era (Hardcore and Season of Discovery too). Each version keeps its own saved data, as the game does. On WoW Forever characters are tracked by their full name, first name and surname, so two with the same first name stay apart. On Classic the keyring is counted (Classic Era and Burning Crusade), every currency counts per character, and the Warband Bank only shows where the game has one (Retail).
 
 ## What it does
 
