@@ -48,7 +48,7 @@ Click the magnifier in your bags' search box or the Alt Inventory button on the 
 
 ![The Gold tab](Docs/GoldAltInventory.png)
 
-Beside the profession window, the reagent finder lists who else holds the materials for the recipe or order on screen (`/altinv reagents` turns it off and on). Shift-drag a panel by its title to move the whole column, and Shift-right-click it to put it back; the spot is remembered.
+Beside the profession window, the reagent finder lists who else holds the materials for the recipe or order on screen (`/altinv reagents` turns it off and on). **Same faction** and **Same realm**, at the bottom of the Search tab's character list, leave out characters you can't mail: the other faction, or other realms (on WoW Forever, your other rulesets). Shift-drag a panel by its title to move the whole column, and Shift-right-click it to put it back; the spot is remembered.
 
 ## How it works
 
@@ -80,6 +80,8 @@ Mail with items or gold that expires within 3 days gets a warning when you log i
 - `/altinv mail`, list mail with items or gold expiring in the next 3 days. `/altinv mailwarn` turns the login warning off or on.
 - `/altinv lumber`, open the Lumber watch list (Retail): every lumber type and Essence of Lumber on every character.
 - `/altinv reagents`, turn the reagent finder off or on.
+- `/altinv faction`, only count characters of your current faction, or both again.
+- `/altinv realm`, only count characters on your realm and connected realms, or all again.
 - `/altinv debug`, print what the addon sees (versions, your character's name and realm, what's saved, any error at login) to paste into a bug report.
 
 ## Installation

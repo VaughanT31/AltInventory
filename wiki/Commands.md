@@ -16,6 +16,8 @@
 | `/altinv minimap` | Show or hide the minimap button |
 | `/altinv lumber` | Open the Lumber watch list (Retail) |
 | `/altinv reagents` | Turn the reagent finder off or on |
+| `/altinv faction` | Only count characters of your current faction, or both again |
+| `/altinv realm` | Only count characters on your realm and connected realms, or all again |
 | `/altinv mail` | List mail with items or gold expiring in the next 3 days |
 | `/altinv mailwarn` | Turn the expiring mail warning on login off or on |
 | `/altinv debug` | Print what the addon sees, to paste into a bug report |

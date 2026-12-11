@@ -43,6 +43,8 @@ end
 --   /altinv mail         list mail expiring in the next 3 days
 --   /altinv debug        what the addon sees, to paste into a bug report
 --   /altinv mailwarn     turn the login warning about expiring mail off or on
+--   /altinv faction      only count characters of your current faction, or all again
+--   /altinv realm        only count characters on your realm (and connected ones), or all again
 -- ---------------------------------------------------------------------
 
 local PREFIX = "|cffffd100Alt Inventory:|r "
@@ -234,6 +236,10 @@ SlashCmdList.ALTINVENTORY = function(msg)
         AltInventoryDB.mailWarnOff = not AltInventoryDB.mailWarnOff or nil
         Print(AltInventoryDB.mailWarnOff and "Expiring mail warning on login off. /altinv mail still lists it."
             or "Expiring mail warning on login on.")
+    elseif cmd == "faction" then
+        Print(ns.ToggleReach("faction") and "Only counting characters of your current faction." or "Counting both factions again.")
+    elseif cmd == "realm" then
+        Print(ns.ToggleReach("realm") and "Only counting characters on this realm and realms connected to it." or "Counting every realm again.")
     elseif cmd == "reagents" then
         Print(ns.ReagentFinder:Toggle() and "Reagent finder on, beside the profession window." or "Reagent finder off.")
     elseif cmd == "minimap" then
@@ -266,6 +272,8 @@ SlashCmdList.ALTINVENTORY = function(msg)
         end
         Print("/altinv mail - mail with items or gold expiring in the next 3 days")
         Print("/altinv mailwarn - turn the expiring mail warning on login off or on")
+        Print("/altinv faction - only count characters of your current faction, or both again")
+        Print("/altinv realm - only count characters on this realm and connected realms, or all again")
         Print("/altinv reagents - turn the reagent finder off or on")
         Print("/altinv minimap - show or hide the minimap button")
         Print("/altinv debug - what the addon sees, to paste into a bug report")

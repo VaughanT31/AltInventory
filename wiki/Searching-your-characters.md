@@ -26,6 +26,15 @@ Type part of an item's name. Each match is a card: the item in its quality colou
 
 The Warband filter only shows on game versions that have a Warband Bank. See [Game versions](Game-versions.md).
 
+### Same faction and Same realm
+
+Two buttons at the bottom of the character list leave out characters you can't mail. A gold button means it's on. Both start off.
+
+- **Same faction** only counts characters of the faction you're on (`/altinv faction`). A character's faction is saved when it logs in, so one you haven't logged into in a long while counts until you do.
+- **Same realm** only counts characters on your realm, or a realm connected to it (`/altinv realm`). On WoW Forever each ruleset is its own realm, so this hides your characters on the other rulesets.
+
+They apply to item tooltips, the reagent finder, Search, watch lists and `/altinv count`. The Characters, Gold, Weekly and Play time tabs still show everyone, and the Warband Bank always counts. The status line under Search says how many characters they hide. Click a character on the left to see their bags either way.
+
 ### See a character's bags
 
 Click a character on the left to see what they hold, without logging in on them. The top shows their class, realm, item level, when they were last on and their gold. Pick **Bags**, **Bank**, **Mail** or **Warband bank** to see that place as a grid of item icons.

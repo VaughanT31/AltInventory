@@ -9,7 +9,9 @@
 -- number, or an item link, matches that item ID. filters: { char =
 -- "Name-Realm" | nil, place = "bags" | "bank" | "mail" | "warband" |
 -- "currency" | nil, sort = "name" | "total" }. Currencies are the
--- transferable ones (Core.lua ScanCurrencies).
+-- transferable ones (Core.lua ScanCurrencies). Characters hidden by the
+-- faction and realm filters (Core.lua ns.Reachable) are left out, unless
+-- asked for by name with filters.char.
 
 local _, ns = ...
 
@@ -75,7 +77,7 @@ function Search.Find(text, filters)
 
     if not skipChars then
         for charKey, charData in pairs(AltInventoryDB.chars or {}) do
-            if not filters.char or filters.char == charKey then
+            if filters.char == charKey or (not filters.char and ns.Reachable(charKey, charData)) then
                 local seen = {}
                 for _, place in ipairs(ns.PLACES) do
                     if not places or places[place] then
@@ -113,7 +115,7 @@ function Search.Find(text, filters)
         local currencyNames = AltInventoryDB.currencyNames or {}
         local byCurrency = {}
         for charKey, charData in pairs(AltInventoryDB.chars or {}) do
-            if not filters.char or filters.char == charKey then
+            if filters.char == charKey or (not filters.char and ns.Reachable(charKey, charData)) then
                 for currencyID, amount in pairs(charData.currencies or {}) do
                     local entry = currencyNames[currencyID]
                     if amount > 0 and Matches(query, nil, entry) then

@@ -300,7 +300,19 @@ function Page:Build(frame)
     sideLine:SetPoint("BOTTOMRIGHT")
     self.sideList = Skin.List(side, function(data) return SIDE_ROWS[data.kind] end, InitSideRow)
     self.sideList:SetPoint("TOPLEFT", 8, -10)
-    self.sideList:SetPoint("BOTTOMRIGHT", -20, 10)
+    self.sideList:SetPoint("BOTTOMRIGHT", -20, 44)
+
+    -- The faction and realm filters (Core.lua ns.Reachable), for the counts
+    -- here, in tooltips and beside the profession window.
+    local faction = Skin.Button(side, "Same faction", 94, 24)
+    faction:SetPoint("BOTTOMLEFT", 8, 12)
+    faction.tip = "Only count characters of the faction you're on. Characters you haven't logged into since 2.3 always count until you do."
+    faction:SetScript("OnClick", function() ns.ToggleReach("faction") end)
+    local realm = Skin.Button(side, "Same realm", 94, 24)
+    realm:SetPoint("LEFT", faction, "RIGHT", 6, 0)
+    realm.tip = "Only count characters on the realm you're on, or a realm connected to it: the ones you can mail. On WoW Forever this hides your characters on other rulesets."
+    realm:SetScript("OnClick", function() ns.ToggleReach("realm") end)
+    self.reachButtons = { faction = faction, realm = realm }
 
     local main = CreateFrame("Frame", nil, frame)
     main:SetPoint("TOPLEFT", side, "TOPRIGHT", 16, -14)
@@ -487,6 +499,8 @@ end
 
 function Page:RefreshResults()
     for _, b in ipairs(self.placeButtons) do b:SetActive(b.place == filters.place) end
+    self.reachButtons.faction:SetActive(AltInventoryDB.sameFaction == true)
+    self.reachButtons.realm:SetActive(AltInventoryDB.sameRealm == true)
     self.sort:SetLabel(filters.sort == "name" and "Sort: name" or "Sort: most held")
     local text = self.search.box:GetText()
     local results, found = ns.Search.Find(text, filters)
@@ -511,6 +525,8 @@ function Page:RefreshResults()
     else
         left = ("%d character%s tracked."):format(chars, chars == 1 and "" or "s")
     end
+    local hidden = ns.HiddenCount()
+    if hidden > 0 then left = left .. (" %d hidden by Same faction or Same realm."):format(hidden) end
     local total = 0
     for _, data in pairs(AltInventoryDB.chars) do total = total + (data.money or 0) end
     total = total + (ns.WarbandMoney() or 0)

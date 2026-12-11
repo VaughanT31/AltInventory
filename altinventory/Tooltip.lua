@@ -19,7 +19,8 @@ local function OnTooltipSetItem(tooltip, tooltipData)
     local total = 0
 
     for charKey, charData in pairs(AltInventoryDB.chars) do
-        local text, sum = ns.HoldingText(charData, itemID)
+        local text, sum = "", 0
+        if ns.Reachable(charKey, charData) then text, sum = ns.HoldingText(charData, itemID) end
         if sum > 0 then
             total = total + sum
             table.insert(lines, { key = charKey, name = ns.ClassName(charKey, charData.class), text = text })
@@ -54,7 +55,7 @@ local function OnTooltipSetCurrency(tooltip, tooltipData)
     local lines, total = {}, 0
     for charKey, charData in pairs(AltInventoryDB.chars) do
         local amount = charData.currencies and charData.currencies[currencyID]
-        if amount and amount > 0 then
+        if amount and amount > 0 and ns.Reachable(charKey, charData) then
             total = total + amount
             lines[#lines + 1] = { key = charKey, name = ns.ClassName(charKey, charData.class), amount = amount }
         end

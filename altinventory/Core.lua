@@ -183,6 +183,71 @@ function ns.GetCharKey()
     return charKey
 end
 
+-- ---------------------------------------------------------------------
+-- Who you can trade with (2.3)
+-- ---------------------------------------------------------------------
+
+-- Two optional filters for the item counts (tooltips, the profession window
+-- panel and Search), both off by default:
+--   AltInventoryDB.sameFaction  only characters of your current faction
+--   AltInventoryDB.sameRealm    only characters on your realm, or a realm
+--                               connected to it (each ruleset on Forever is
+--                               its own realm, so this hides the others)
+-- Characters with no faction saved yet, or Neutral, always show. The Warband
+-- Bank always shows: any of your characters can use it.
+local reachRealms
+local function ReachRealms()
+    if reachRealms then return reachRealms end
+    local key = ns.GetCharKey()
+    local mine = key and key:match("%-(.+)$")
+    if not mine then return nil end
+    reachRealms = { [mine] = true }
+    local ok, connected = pcall(GetAutoCompleteRealms or function() end)
+    if ok and type(connected) == "table" then
+        for _, realm in ipairs(connected) do
+            if type(realm) == "string" and realm ~= "" then reachRealms[(realm:gsub("[%s%-]", ""))] = true end
+        end
+    end
+    return reachRealms
+end
+
+function ns.Reachable(key, data)
+    local db = AltInventoryDB
+    if not db or not (db.sameFaction or db.sameRealm) then return true end
+    if db.sameRealm then
+        local realms = ReachRealms()
+        local realm = key:match("%-(.+)$")
+        if realms and realm and not realms[realm] then return false end
+    end
+    if db.sameFaction then
+        local mine = UnitFactionGroup("player")
+        local theirs = data and data.faction
+        if mine and mine ~= "Neutral" and theirs and theirs ~= "Neutral" and theirs ~= mine then return false end
+    end
+    return true
+end
+
+-- Turns a filter ("faction" or "realm") off or on and redraws what uses it.
+-- Returns whether it's now on.
+function ns.ToggleReach(which)
+    local field = which == "faction" and "sameFaction" or "sameRealm"
+    AltInventoryDB[field] = not AltInventoryDB[field] or nil
+    if ns.ReagentFinder and ns.ReagentFinder.frame then
+        pcall(ns.ReagentFinder.Show, ns.ReagentFinder, ns.ReagentFinder.recipeID, ns.ReagentFinder.order)
+    end
+    if ns.SearchWindow then ns.SearchWindow:QueueRefresh() end
+    return AltInventoryDB[field] == true
+end
+
+-- How many saved characters the filters hide right now.
+function ns.HiddenCount()
+    local hidden = 0
+    for key, data in pairs(AltInventoryDB and AltInventoryDB.chars or {}) do
+        if not ns.Reachable(key, data) then hidden = hidden + 1 end
+    end
+    return hidden
+end
+
 -- A renamed character keeps its GUID, so an older entry with the same GUID
 -- under another name is this character before the rename: its saved data
 -- moves to the new name (or is dropped if the new name already has some),

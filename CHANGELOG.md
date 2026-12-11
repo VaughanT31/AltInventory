@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0
+
+- **Same faction and Same realm:** two new buttons at the bottom of the Search tab's character list, also `/altinv faction` and `/altinv realm`. Same faction only counts characters of the faction you're on, and Same realm only counts characters on your realm or a realm connected to it, the ones you can mail. On WoW Forever, where each ruleset is its own realm, Same realm hides your characters on the other rulesets. They apply to item tooltips, the reagent finder beside the profession window, Search, watch lists and `/altinv count`. The Characters, Gold, Weekly and Play time tabs still show everyone. Both are off until you turn them on. A character's faction is saved when it logs in, so characters you haven't logged into in a long while count until you do. Thanks to the Discord for the idea.
+
 ## 2.2.1
 
 - **Fixed on WoW Forever:** Forever has no Warband Bank for players, but Alt Inventory showed one with no gold in it in the minimap tooltip, the gold totals and the Gold tab. The Warband Bank now only shows on Retail. Anything already saved for it on Forever is kept, just left out. Thanks to lansman for the fix.

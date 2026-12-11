@@ -279,12 +279,13 @@ function Characters.Blocks(now)
 end
 
 -- Who else holds an item, for the reagent finder: { { name, count, text }, ... }
--- most first, leaving out the character you're on, then the warband bank's count.
+-- most first, leaving out the character you're on and any the faction and
+-- realm filters hide (Core.lua ns.Reachable), then the warband bank's count.
 function Characters.Holders(itemID)
     local me = ns.GetCharKey()
     local list = {}
     for key, data in pairs(AltInventoryDB.chars) do
-        if key ~= me then
+        if key ~= me and ns.Reachable(key, data) then
             local text, total = ns.HoldingText(data, itemID)
             if total > 0 then
                 list[#list + 1] = { key = key, name = ns.ClassName(key, data.class), count = total, text = text }
